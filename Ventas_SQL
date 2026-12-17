@@ -1,0 +1,81 @@
+-- Ejercicio: sintaxis SQL fundamental (SQLite / DuckDB)
+
+-- 1. CONFIGURACIÓN: creación de la tabla con datos de ejemplo
+DROP TABLE IF EXISTS ventas_tecnologia;
+
+CREATE TABLE ventas_tecnologia (
+id_venta INTEGER PRIMARY KEY,
+producto VARCHAR(100),
+categoria VARCHAR(50),
+precio_unitario DECIMAL(10, 2),
+cantidad INTEGER,
+fecha DATE,
+pais VARCHAR(50)
+);
+
+INSERT INTO ventas_tecnologia
+(id_venta, producto, categoria, precio_unitario, cantidad, fecha, pais)
+VALUES
+(1, 'Notebook Lenovo', 'Computadoras', 850.00, 3, '2026-01-08', 'Colombia'),
+(2, 'Mouse Logitech', 'Accesorios', 25.00, 40, '2026-01-12', 'Argentina'),
+(3, 'iPhone 15', 'Celulares', 999.00, 4, '2026-01-15', 'México'),
+(4, 'Teclado Redragon', 'Accesorios', 60.00, 15, '2026-01-20', 'Colombia'),
+(5, 'Monitor Samsung 27', 'Monitores', 320.00, 6, '2026-02-02', 'Chile'),
+(6, 'MacBook Air', 'Computadoras', 1200.00, 5, '2026-02-05', 'Colombia'),
+(7, 'Auriculares Sony', 'Audio', 180.00, 10, '2026-02-11', 'Argentina'),
+(8, 'Galaxy S24', 'Celulares', 900.00, 6, '2026-02-18', 'Colombia'),
+(9, 'Cargador USB-C', NULL, 30.00, 20, '2026-02-21', 'Perú'),
+(10, 'Parlante JBL', 'Audio', 130.00, 12, '2026-03-03', 'Colombia'),
+(11, 'PC Gamer', 'Computadoras', 1500.00, 2, '2026-03-09', 'Argentina'),
+(12, 'Monitor LG UltraWide', 'Monitores', 550.00, 4, '2026-03-14', 'Colombia'),
+(13, 'Tablet Samsung', 'Tablets', 400.00, 7, '2026-03-19', 'México'),
+(14, 'iPad Air', 'Tablets', 700.00, 5, '2026-03-25', 'Colombia'),
+(15, 'Webcam Logitech', 'Accesorios', 75.00, 18, '2026-04-02', 'Chile'),
+(16, 'Moto G84', 'Celulares', 280.00, 10, '2026-04-08', 'Argentina'),
+(17, 'Disco SSD 1TB', NULL, 95.00, 14, '2026-04-13', 'Colombia'),
+(18, 'Notebook HP', 'Computadoras', 780.00, 6, '2026-04-20', 'Perú'),
+(19, 'AirPods Pro', 'Audio', 250.00, 8, '2026-05-04', 'México'),
+(20, 'Galaxy S24', 'Celulares', 900.00, 3, '2026-05-11', 'Chile'),
+(21, 'Monitor Samsung 27', 'Monitores', 320.00, 5, '2026-05-17', 'Argentina'),
+(22, 'Mouse Logitech', 'Accesorios', 25.00, 30, '2026-05-23', 'Colombia'),
+(23, 'Proyector Epson', NULL, 620.00, 2, '2026-06-01', 'Colombia'),
+(24, 'Notebook Lenovo', 'Computadoras', 850.00, 4, '2026-06-09', 'México'),
+(25, 'iPad Air', 'Tablets', 700.00, 3, '2026-06-16', 'Argentina');
+
+-- 2. SELECCIÓN SIMPLE
+-- Pregunta de negocio: ¿Qué productos vendemos y a qué precio, en orden alfabético?
+SELECT producto, precio_unitario
+FROM ventas_tecnologia
+ORDER BY producto ASC;
+
+-- 3. FILTRADO CRÍTICO
+-- Pregunta de negocio: ¿Qué ventas hicimos en Colombia con precio unitario mayor a 500?
+SELECT *
+FROM ventas_tecnologia
+WHERE pais = 'Colombia'
+AND precio_unitario > 500;
+
+-- 4. BÚSQUEDA DE NULOS
+-- Pregunta de negocio: ¿Qué ventas quedaron cargadas sin categoría y hay que corregir?
+SELECT *
+FROM ventas_tecnologia
+WHERE categoria IS NULL;
+
+-- 5. ANÁLISIS DE RENDIMIENTO
+-- Pregunta de negocio: ¿Cuántos ingresos generó cada categoría?
+SELECT
+categoria,
+SUM(cantidad * precio_unitario) AS ingresos_totales
+FROM ventas_tecnologia
+GROUP BY categoria
+ORDER BY ingresos_totales DESC;
+
+-- 6. FILTRO DE ÉLITE
+-- Pregunta de negocio: ¿Qué categorías generaron más de $10.000 en ingresos totales?
+SELECT
+categoria,
+SUM(cantidad * precio_unitario) AS ingresos_totales
+FROM ventas_tecnologia
+GROUP BY categoria
+HAVING SUM(cantidad * precio_unitario) > 10000
+ORDER BY ingresos_totales DESC;
